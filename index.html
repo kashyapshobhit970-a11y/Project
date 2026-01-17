@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #ffe6e6;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+}
+
+.heart {
+    font-size: 80px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 120px;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.yes-button {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.no-button {
+    background-color: #ccc;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <div class="heart">❤️</div>
+    <h1>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+        <button class="yes-button" onclick="showYes()">Yes</button>
+        <button class="no-button" onclick="handleNo()">No</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+    <h1>Yay! See you on Valentine’s Day ❤️</h1>
+    <p>You made my day 😄</p>
+</div>
+
+<script>
+let i = 0;
+const msgs = [
+    "Are you sure?",
+    "Really sure??",
+    "Think again 😏",
+    "Pleaseee...",
+    "Don't break my heart 💔",
+    "Last chance 😭"
+];
+
+function handleNo() {
+    const noBtn = document.querySelector(".no-button");
+    const yesBtn = document.querySelector(".yes-button");
+
+    noBtn.textContent = msgs[i % msgs.length];
+    i++;
+
+    noBtn.style.transform =
+        `translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+
+    yesBtn.style.fontSize =
+        (parseFloat(getComputedStyle(yesBtn).fontSize) + 5) + "px";
+}
+
+function showYes() {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
